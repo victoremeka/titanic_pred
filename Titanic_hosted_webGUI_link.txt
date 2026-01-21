@@ -1,0 +1,13 @@
+Name: [Your Full Name]
+Matric Number: [Your Matric Number]
+Machine Learning Algorithm Used: Random Forest Classifier
+Model Persistence Method: Joblib
+Live URL: [Your deployed application URL - e.g., https://your-app.streamlit.app]
+GitHub Repository: [Your GitHub repository URL - e.g., https://github.com/yourusername/Titanic_Project_yourName_matricNo]
+
+---
+DEPLOYMENT NOTES:
+- Recommended platforms: Streamlit Cloud (easiest), Render.com, or PythonAnywhere.com
+- For Streamlit Cloud: Connect your GitHub repo and select the main branch
+- Ensure all model files are in the 'model' directory before deployment
+- The application will automatically load the trained model on startup

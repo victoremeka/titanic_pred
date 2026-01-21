@@ -1,0 +1,355 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║          TITANIC PROJECT - SYSTEM ARCHITECTURE & WORKFLOW            ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+
+PROJECT WORKFLOW
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                        PHASE 1: MODEL DEVELOPMENT                    │
+└─────────────────────────────────────────────────────────────────────┘
+
+    📊 Load Dataset           🔧 Preprocess              🤖 Train Model
+    (Seaborn Titanic)  →     (Clean, Encode,    →      (Random Forest
+    891 passengers            Scale Features)            Classifier)
+         │                         │                          │
+         │                         │                          │
+         ▼                         ▼                          ▼
+    ┌─────────┐             ┌─────────┐              ┌──────────┐
+    │ Raw     │             │ Clean   │              │ Trained  │
+    │ Data    │   ──────→   │ Data    │   ────────→  │ Model    │
+    │ (CSV)   │             │ (Ready) │              │ (.pkl)   │
+    └─────────┘             └─────────┘              └──────────┘
+                                                            │
+                                                            │
+                                                            ▼
+                                                   ┌────────────────┐
+                                                   │ 📊 Evaluate    │
+                                                   │ Classification │
+                                                   │ Report         │
+                                                   └────────────────┘
+                                                            │
+                                                            │
+                                                            ▼
+                                                   ┌────────────────┐
+                                                   │ 💾 Save Model  │
+                                                   │ + Encoders     │
+                                                   │ + Scaler       │
+                                                   └────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                       PHASE 2: WEB APPLICATION                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+    👤 User Input            🔄 Process               🎯 Prediction
+    (Web Form)       →       (Transform)      →      (Survive/Not)
+    5 Features               Encode & Scale           + Confidence
+         │                         │                        │
+         │                         │                        │
+         ▼                         ▼                        ▼
+    ┌──────────┐            ┌──────────┐            ┌────────────┐
+    │ Pclass   │            │ Load     │            │ Display    │
+    │ Sex      │  ──────→   │ Model    │  ────────→ │ Result     │
+    │ Age      │            │ Files    │            │ on Screen  │
+    │ Fare     │            │ (.pkl)   │            │            │
+    │ Embarked │            └──────────┘            └────────────┘
+    └──────────┘                  │
+                                  │
+                                  ▼
+                         ┌─────────────────┐
+                         │ • Model         │
+                         │ • Scaler        │
+                         │ • Sex Encoder   │
+                         │ • Port Encoder  │
+                         └─────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                      PHASE 3: DEPLOYMENT                             │
+└─────────────────────────────────────────────────────────────────────┘
+
+    💻 Local             📤 GitHub             ☁️ Cloud
+    Development   →      Push          →       Deployment
+    (Test)               (Version Control)     (Production)
+         │                     │                      │
+         │                     │                      │
+         ▼                     ▼                      ▼
+    ┌─────────┐          ┌──────────┐          ┌───────────┐
+    │ Run     │          │ GitHub   │          │ Streamlit │
+    │ Local   │  ──────→ │ Repo     │  ──────→ │ Cloud     │
+    │ Tests   │          │ (Public) │          │ (Live)    │
+    └─────────┘          └──────────┘          └───────────┘
+                                                      │
+                                                      │
+                                                      ▼
+                                              ┌───────────────┐
+                                              │ 🌐 Live URL   │
+                                              │ Accessible to │
+                                              │ Everyone      │
+                                              └───────────────┘
+
+
+DATA FLOW DIAGRAM
+═══════════════════════════════════════════════════════════════════════
+
+┌───────────────────────────────────────────────────────────────────┐
+│                        PREDICTION PIPELINE                         │
+└───────────────────────────────────────────────────────────────────┘
+
+User Inputs
+    │
+    ├─ Pclass: 1
+    ├─ Sex: "female"
+    ├─ Age: 29
+    ├─ Fare: 100.0
+    └─ Embarked: "C"
+         │
+         ▼
+┌─────────────────────┐
+│ STEP 1: Encode      │
+│ Categorical Vars    │
+└─────────────────────┘
+         │
+         ├─ Sex: "female" → 0
+         └─ Embarked: "C" → 0
+         │
+         ▼
+┌─────────────────────┐
+│ STEP 2: Create      │
+│ DataFrame           │
+└─────────────────────┘
+         │
+         ├─ [1, 0, 29, 100.0, 0]
+         │
+         ▼
+┌─────────────────────┐
+│ STEP 3: Scale       │
+│ Features            │
+└─────────────────────┘
+         │
+         ├─ StandardScaler
+         ├─ Transform values
+         │
+         ▼
+┌─────────────────────┐
+│ STEP 4: Predict     │
+│ with Model          │
+└─────────────────────┘
+         │
+         ├─ Random Forest
+         ├─ 100 trees vote
+         │
+         ▼
+┌─────────────────────┐
+│ STEP 5: Return      │
+│ Prediction          │
+└─────────────────────┘
+         │
+         ├─ Prediction: 1 (Survived)
+         ├─ Probability: 0.85 (85%)
+         │
+         ▼
+    Display Result
+    "✅ SURVIVED"
+    "Confidence: 85%"
+
+
+SYSTEM ARCHITECTURE
+═══════════════════════════════════════════════════════════════════════
+
+┌───────────────────────────────────────────────────────────────────┐
+│                         FRONTEND (Streamlit)                       │
+├───────────────────────────────────────────────────────────────────┤
+│                                                                    │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐           │
+│  │ Input Form   │  │ Prediction   │  │ Results      │           │
+│  │ (User Data)  │  │ Button       │  │ Display      │           │
+│  └──────────────┘  └──────────────┘  └──────────────┘           │
+│                                                                    │
+└────────────────────────────┬──────────────────────────────────────┘
+                             │
+                             ▼
+┌───────────────────────────────────────────────────────────────────┐
+│                    BACKEND (Python Logic)                          │
+├───────────────────────────────────────────────────────────────────┤
+│                                                                    │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐           │
+│  │ Data         │  │ Preprocessing│  │ Model        │           │
+│  │ Validation   │→ │ Pipeline     │→ │ Prediction   │           │
+│  └──────────────┘  └──────────────┘  └──────────────┘           │
+│                                                                    │
+└────────────────────────────┬──────────────────────────────────────┘
+                             │
+                             ▼
+┌───────────────────────────────────────────────────────────────────┐
+│                    MODEL LAYER (Saved Files)                       │
+├───────────────────────────────────────────────────────────────────┤
+│                                                                    │
+│  ┌──────────────────────────────────────────────────────────┐    │
+│  │ model/                                                    │    │
+│  │  ├─ titanic_survival_model.pkl     (Random Forest)       │    │
+│  │  ├─ scaler.pkl                     (StandardScaler)      │    │
+│  │  ├─ label_encoder_sex.pkl          (Sex Encoding)        │    │
+│  │  └─ label_encoder_embarked.pkl     (Port Encoding)       │    │
+│  └──────────────────────────────────────────────────────────┘    │
+│                                                                    │
+└───────────────────────────────────────────────────────────────────┘
+
+
+FILE DEPENDENCIES
+═══════════════════════════════════════════════════════════════════════
+
+app.py
+  │
+  ├─ requires → streamlit, pandas, numpy, joblib
+  │
+  ├─ loads    → model/titanic_survival_model.pkl
+  │             model/scaler.pkl
+  │             model/label_encoder_sex.pkl
+  │             model/label_encoder_embarked.pkl
+  │
+  └─ serves   → Web Interface at localhost:8501
+
+
+model_building.ipynb
+  │
+  ├─ requires → pandas, numpy, sklearn, seaborn, joblib
+  │
+  ├─ loads    → Titanic dataset (from seaborn)
+  │
+  └─ creates  → model/titanic_survival_model.pkl
+                model/scaler.pkl
+                model/label_encoder_sex.pkl
+                model/label_encoder_embarked.pkl
+
+
+FEATURE PROCESSING FLOW
+═══════════════════════════════════════════════════════════════════════
+
+┌────────────┐     ┌────────────┐     ┌────────────┐     ┌────────────┐
+│  Pclass    │────→│  No        │────→│  No        │────→│  Pclass    │
+│  (1-3)     │     │  Encoding  │     │  Scaling   │     │  (Scaled)  │
+└────────────┘     └────────────┘     └────────────┘     └────────────┘
+
+┌────────────┐     ┌────────────┐     ┌────────────┐     ┌────────────┐
+│  Sex       │────→│  Label     │────→│  No        │────→│  Sex       │
+│  (m/f)     │     │  Encode    │     │  Scaling   │     │  (Scaled)  │
+└────────────┘     └────────────┘     └────────────┘     └────────────┘
+
+┌────────────┐     ┌────────────┐     ┌────────────┐     ┌────────────┐
+│  Age       │────→│  Fill      │────→│  Standard  │────→│  Age       │
+│  (0-100)   │     │  Missing   │     │  Scaler    │     │  (Scaled)  │
+└────────────┘     └────────────┘     └────────────┘     └────────────┘
+
+┌────────────┐     ┌────────────┐     ┌────────────┐     ┌────────────┐
+│  Fare      │────→│  Fill      │────→│  Standard  │────→│  Fare      │
+│  (£)       │     │  Missing   │     │  Scaler    │     │  (Scaled)  │
+└────────────┘     └────────────┘     └────────────┘     └────────────┘
+
+┌────────────┐     ┌────────────┐     ┌────────────┐     ┌────────────┐
+│  Embarked  │────→│  Label     │────→│  No        │────→│  Embarked  │
+│  (C/Q/S)   │     │  Encode    │     │  Scaling   │     │  (Scaled)  │
+└────────────┘     └────────────┘     └────────────┘     └────────────┘
+                                                               │
+                                                               ▼
+                                                    ┌──────────────────┐
+                                                    │ 5 Scaled         │
+                                                    │ Features         │
+                                                    │ Ready for Model  │
+                                                    └──────────────────┘
+
+
+PROJECT TIMELINE
+═══════════════════════════════════════════════════════════════════════
+
+Day 1-2: Model Development
+  ✓ Run model_building.ipynb
+  ✓ Generate .pkl files
+  ✓ Review evaluation metrics
+
+Day 3-4: Web Application
+  ✓ Test app.py locally
+  ✓ Verify predictions
+  ✓ Customize styling
+
+Day 5-6: Version Control & Deployment
+  ✓ Push to GitHub
+  ✓ Deploy to Streamlit Cloud
+  ✓ Test live application
+
+Day 7: Final Submission
+  ✓ Update Titanic_hosted_webGUI_link.txt
+  ✓ Verify all requirements met
+  ✓ Submit to Scorac.com
+
+Deadline: February 5, 2026, 11:59 PM
+
+
+DEPLOYMENT ARCHITECTURE
+═══════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                      STREAMLIT CLOUD HOSTING                         │
+└─────────────────────────────────────────────────────────────────────┘
+
+    Developer (You)
+         │
+         │ git push
+         ▼
+    ┌──────────┐
+    │ GitHub   │
+    │ Repo     │
+    └──────────┘
+         │
+         │ Auto-sync
+         ▼
+    ┌──────────────┐
+    │ Streamlit    │
+    │ Cloud        │
+    │ (Container)  │
+    └──────────────┘
+         │
+         │ HTTPS
+         ▼
+    ┌──────────────┐
+    │ Public URL   │
+    │ your-app     │
+    │ .streamlit   │
+    │ .app         │
+    └──────────────┘
+         │
+         │ Access
+         ▼
+    👥 End Users
+    (Instructor, Students)
+
+
+KEY METRICS
+═══════════════════════════════════════════════════════════════════════
+
+Model Specifications:
+  • Algorithm: Random Forest
+  • Trees: 100
+  • Max Depth: 10
+  • Training Samples: ~712
+  • Testing Samples: ~179
+  • Features: 5
+
+Expected Performance:
+  • Accuracy: 75-85%
+  • Precision: 0.70-0.85
+  • Recall: 0.70-0.85
+  • F1-Score: 0.70-0.85
+
+Web Application:
+  • Framework: Streamlit 1.31.0
+  • Response Time: < 1 second
+  • Deployment: Cloud-based
+  • Accessibility: 24/7
+
+
+═══════════════════════════════════════════════════════════════════════
+                        END OF ARCHITECTURE DIAGRAM
+═══════════════════════════════════════════════════════════════════════

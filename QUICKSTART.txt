@@ -1,0 +1,182 @@
+╔═══════════════════════════════════════════════════════════════╗
+║        TITANIC SURVIVAL PREDICTION SYSTEM - QUICK START       ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📋 IMPORTANT: Complete These Steps Before Submission
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Train the Model
+───────────────────────────────────────────────────────────────
+1. Open the Jupyter notebook:
+   model/model_building.ipynb
+
+2. Run ALL cells in sequence (Cell → Run All)
+   This will:
+   ✓ Load the Titanic dataset
+   ✓ Preprocess the data
+   ✓ Train the Random Forest model
+   ✓ Generate evaluation metrics
+   ✓ Save 4 model files in the model/ directory:
+     - titanic_survival_model.pkl
+     - scaler.pkl
+     - label_encoder_sex.pkl
+     - label_encoder_embarked.pkl
+
+3. Verify all 4 .pkl files exist in the model/ folder
+
+
+STEP 2: Test the Web Application Locally
+───────────────────────────────────────────────────────────────
+1. Open terminal in the project directory
+
+2. Install dependencies:
+   pip install -r requirements.txt
+
+3. Run the Streamlit app:
+   streamlit run app.py
+
+4. Test with sample passengers:
+   - 1st class female, age 25, fare £100 → Should SURVIVE
+   - 3rd class male, age 30, fare £8 → Should NOT SURVIVE
+
+5. Ensure predictions work correctly
+
+
+STEP 3: Update Submission File
+───────────────────────────────────────────────────────────────
+Edit: Titanic_hosted_webGUI_link.txt
+
+Replace these placeholders:
+- [Your Full Name] → Your actual name
+- [Your Matric Number] → Your matric number
+- [Your deployed application URL] → URL after deployment
+- [Your GitHub repository URL] → Your GitHub repo URL
+
+
+STEP 4: Deploy to GitHub
+───────────────────────────────────────────────────────────────
+1. Initialize Git repository:
+   git init
+   git add .
+   git commit -m "Initial commit: Titanic Survival Prediction System"
+
+2. Create GitHub repository:
+   - Go to github.com
+   - Click "New repository"
+   - Name: Titanic_Project_YourName_YourMatricNo
+   - Don't initialize with README (you already have one)
+
+3. Push to GitHub:
+   git remote add origin <your-repo-url>
+   git branch -M main
+   git push -u origin main
+
+4. VERIFY all files uploaded, especially model/ directory!
+
+
+STEP 5: Deploy Web Application (Choose ONE)
+───────────────────────────────────────────────────────────────
+
+OPTION A: Streamlit Cloud (RECOMMENDED - Easiest!)
+──────────────────────────────────────────────────
+1. Go to: share.streamlit.io
+2. Sign in with GitHub
+3. Click "New app"
+4. Select:
+   - Repository: Your GitHub repo
+   - Branch: main
+   - Main file path: app.py
+5. Click "Deploy"
+6. Wait 2-5 minutes for deployment
+7. Copy the live URL (format: https://your-app.streamlit.app)
+
+
+OPTION B: Render.com
+────────────────────
+1. Go to: render.com
+2. Create account and link GitHub
+3. Click "New +" → "Web Service"
+4. Select your repository
+5. Configure:
+   - Name: titanic-predictor
+   - Environment: Python
+   - Build Command: pip install -r requirements.txt
+   - Start Command: streamlit run app.py --server.port=$PORT --server.address=0.0.0.0
+6. Click "Create Web Service"
+7. Copy the live URL
+
+
+OPTION C: PythonAnywhere
+─────────────────────────
+1. Sign up at pythonanywhere.com
+2. Upload project files
+3. Open Bash console
+4. Install: pip install -r requirements.txt
+5. Run: streamlit run app.py
+6. Configure web app settings
+7. Copy the live URL
+
+
+STEP 6: Final Verification
+───────────────────────────────────────────────────────────────
+✓ Model trained and all .pkl files exist
+✓ Web app runs locally without errors
+✓ Predictions work correctly
+✓ All code pushed to GitHub
+✓ Web app deployed and accessible via URL
+✓ Titanic_hosted_webGUI_link.txt updated with:
+  - Your name and matric number
+  - Live URL
+  - GitHub repository URL
+
+
+STEP 7: Submit to Scorac.com
+───────────────────────────────────────────────────────────────
+Final project structure to submit:
+
+Titanic_Project_YourName_YourMatricNo/
+├── app.py
+├── requirements.txt
+├── Titanic_hosted_webGUI_link.txt
+├── README.md
+├── .gitignore
+├── setup.sh
+└── model/
+    ├── model_building.ipynb
+    ├── titanic_survival_model.pkl
+    ├── scaler.pkl
+    ├── label_encoder_sex.pkl
+    └── label_encoder_embarked.pkl
+
+Deadline: Friday, February 5, 2026 - 11:59 PM
+
+
+═══════════════════════════════════════════════════════════════
+🎯 TROUBLESHOOTING COMMON ISSUES
+═══════════════════════════════════════════════════════════════
+
+Problem: "ModuleNotFoundError" when running notebook
+Solution: Install dependencies: pip install -r requirements.txt
+
+Problem: "FileNotFoundError" for model files in web app
+Solution: Ensure you ran the notebook to generate .pkl files
+
+Problem: Web app doesn't load on deployment
+Solution: Check that model/ folder is in your GitHub repo
+
+Problem: Predictions return errors
+Solution: Ensure all 4 .pkl files are in the model/ directory
+
+Problem: Cannot deploy to Streamlit Cloud
+Solution: Ensure requirements.txt is in root directory
+          Make repository public (or add Streamlit as collaborator)
+
+═══════════════════════════════════════════════════════════════
+📧 NEED HELP?
+═══════════════════════════════════════════════════════════════
+
+1. Check README.md for detailed instructions
+2. Review model_building.ipynb comments
+3. Verify all files match the required structure
+
+Good luck with your project! 🚀
